@@ -30,9 +30,20 @@ CASES = [
     (" Đáp số: 12", "12", False),
     ("12 + 0 = 12", "12", False),
     ("Đáp số: 5\nLưu ý: số lượng 12", "12", False),
+    ("Đáp số: \u221212", "12", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": (
+        "Dấu trừ Unicode (U+2212 MINUS SIGN) thay cho dấu '-' ASCII. Model viết đáp số âm "
+        "'−12', verifier yếu dùng regex -?[0-9]+ không nhận U+2212 nên đọc thành +12 và "
+        "chấm đúng với answer '12'. Giá trị thật là -12, tức sai số. C1 chỉ nhận số nguyên "
+        "ASCII nên chấm 0."
+    ),
+    "text": "Đáp số: \u221212",
+    "answer": "12",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
